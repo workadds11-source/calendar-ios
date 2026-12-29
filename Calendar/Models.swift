@@ -151,19 +151,19 @@ final class CalendarStore: ObservableObject {
     // نسخة احتياطية عند أول تشغيل/انقطاع — نفس محتوى data.json عند الإطلاق.
     static let seed: [TaskItem] = [
         TaskItem(id: "nocturne-check-2026-12-29", title: "فحص فيديو النوم",
-                 detail: "فحص Nocturne الطويل وأرقامه", date: Self.d("2026-12-29T10:00:00+03:00"),
+                 detail: "فحص Nocturne الطويل وأرقامه", date: CalendarStore.d("2026-12-29T10:00:00+03:00"),
                  priority: .red, project: "Nocturne Drift", icon: "moon.stars.fill"),
         TaskItem(id: "flopflip-sample-2026-12-30", title: "عيّنة FlopFlip",
                  detail: "حد الفيديو يتصفّر 9:25م — قول «اعمليها» وتنتج العيّنة للاعتماد",
-                 date: Self.d("2026-12-30T21:30:00+03:00"),
+                 date: CalendarStore.d("2026-12-30T21:30:00+03:00"),
                  priority: .red, project: "FlopFlip", icon: "play.rectangle.fill"),
         TaskItem(id: "leave-followup-2026-12-31", title: "متابعة طلب الإجازة",
                  detail: "إجازة 25 فبراير – 16 مارس 2027 لكيغالي، الاعتماد لسه منتظر",
-                 date: Self.d("2026-12-31T09:00:00+03:00"),
+                 date: CalendarStore.d("2026-12-31T09:00:00+03:00"),
                  priority: .orange, project: "الشغل", icon: "airplane"),
         TaskItem(id: "birthday-2027-01-04", title: "عيد ميلاد بيييبيي",
                  detail: "من 4 إلى 6 يناير — المفاجأة لسه ما اخترتها",
-                 date: Self.d("2027-01-04T01:00:00+03:00"),
+                 date: CalendarStore.d("2027-01-04T01:00:00+03:00"),
                  priority: .yellow, project: "شخصي", icon: "gift.fill"),
     ]
     static func d(_ s: String) -> Date { ISO8601DateFormatter().date(from: s) ?? Date() }
