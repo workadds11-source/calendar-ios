@@ -47,6 +47,14 @@ enum Priority: String, Codable, CaseIterable, Identifiable {
         case .green: return "تم"
         }
     }
+    var emoji: String {
+        switch self {
+        case .red: return "🔴"
+        case .orange: return "🟠"
+        case .yellow: return "🟡"
+        case .green: return "🟢"
+        }
+    }
     var color: Color {
         switch self {
         case .red: return Color(red: 0.90, green: 0.22, blue: 0.21)

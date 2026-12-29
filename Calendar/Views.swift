@@ -2,6 +2,7 @@ import SwiftUI
 
 struct RootView: View {
     @EnvironmentObject private var store: CalendarStore
+    @Environment(\.scenePhase) private var scenePhase
     var body: some View {
         TabView {
             TodayView()
@@ -16,6 +17,9 @@ struct RootView: View {
         .tint(Brand.accent)
         .environment(\.layoutDirection, .rightToLeft)
         .preferredColorScheme(store.colorScheme)
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { Task { await store.refresh() } }
+        }
     }
 }
 
@@ -27,6 +31,9 @@ struct TodayView: View {
 
     private var today: [TaskItem] {
         store.tasks.filter { Calendar.current.isDateInToday($0.date) }
+    }
+    private var overdue: [TaskItem] {
+        store.tasks.filter { !$0.done && $0.date < Calendar.current.startOfDay(for: Date()) }
     }
     private var upcoming: [TaskItem] {
         store.tasks.filter { !$0.done && $0.date > Calendar.current.startOfDay(for: Date()).addingTimeInterval(86400) }
@@ -40,12 +47,19 @@ struct TodayView: View {
                         Text("اليوم").font(.system(size: 34, weight: .bold)).foregroundStyle(Brand.deep)
                         Text(Fmt.dayTitle(Date())).foregroundStyle(Brand.muted(scheme))
                     }
+                    HeroCard(next: store.tasks.first { !$0.done && $0.date >= Date() },
+                             doneToday: today.filter(\.done).count, totalToday: today.count)
                     LegendRow()
                     HStack(spacing: 12) {
                         StatTile(title: "مهام اليوم", value: "\(today.filter { !$0.done }.count)", color: Brand.accent)
                         StatTile(title: "يحتاجك", value: "\(store.tasks.filter { !$0.done && $0.priority == .red }.count)",
                                  color: Priority.red.color)
                     }
+                    if !overdue.isEmpty {
+                        SectionHeader(title: "فات موعدها", count: overdue.count)
+                        ForEach(overdue) { task in card(task) }
+                    }
+                    SectionHeader(title: "مهام اليوم", count: today.count)
                     if today.isEmpty {
                         EmptyState(icon: "checkmark.circle", title: "يومك فاضي",
                                    subtitle: "ما في مهام مجدولة اليوم")
@@ -53,8 +67,7 @@ struct TodayView: View {
                         ForEach(today) { task in card(task) }
                     }
                     if !upcoming.isEmpty {
-                        Text("اللي جاي").font(.title3.bold()).foregroundStyle(Brand.ink(scheme))
-                            .padding(.top, 6)
+                        SectionHeader(title: "اللي جاي", count: upcoming.count)
                         ForEach(upcoming.prefix(5)) { task in card(task) }
                     }
                     Text(store.syncNote).font(.footnote).foregroundStyle(Brand.muted(scheme))
@@ -73,7 +86,10 @@ struct TodayView: View {
                  onApprove: { store.approve(task) },
                  onEdit: { editing = task },
                  onDone: { store.markDone(task) },
-                 onPostpone: { store.postpone(task) })
+                 onPostpone: { store.postpone(task) },
+                 onReopen: { store.reopen(task) },
+                 onDelete: { store.delete(task) },
+                 onPostponeHours: { store.postpone(task, hours: $0) })
     }
 }
 
@@ -106,6 +122,9 @@ struct MonthView: View {
                         Text(Fmt.monthTitle(month)).font(.system(size: 30, weight: .bold))
                             .foregroundStyle(Brand.deep)
                         Spacer()
+                        Button("اليوم") { month = Date(); selected = Date() }
+                            .font(.subheadline.weight(.semibold))
+                            .frame(minHeight: 44)
                         Button { shift(-1) } label: { Image(systemName: "chevron.right") }
                             .frame(width: 44, height: 44)
                         Button { shift(1) } label: { Image(systemName: "chevron.left") }
@@ -140,7 +159,10 @@ struct MonthView: View {
                                      onApprove: { store.approve(task) },
                                      onEdit: { editing = task },
                                      onDone: { store.markDone(task) },
-                                     onPostpone: { store.postpone(task) })
+                                     onPostpone: { store.postpone(task) },
+                 onReopen: { store.reopen(task) },
+                 onDelete: { store.delete(task) },
+                 onPostponeHours: { store.postpone(task, hours: $0) })
                         }
                     }
                 }
@@ -188,9 +210,11 @@ struct TasksView: View {
     @State private var filter: Priority?
     @State private var editing: TaskItem?
     @State private var adding = false
+    @State private var hideDone = false
 
     private var shown: [TaskItem] {
         store.tasks.filter { t in
+            (!hideDone || !t.done) &&
             (filter == nil || t.priority == filter) &&
             (query.isEmpty || t.title.contains(query) || t.detail.contains(query) || t.project.contains(query))
         }
@@ -209,6 +233,9 @@ struct TasksView: View {
                         .frame(width: 44, height: 44)
                         .foregroundStyle(Brand.accent)
                     }
+                    Toggle("إخفاء المنتهية", isOn: $hideDone)
+                        .font(.subheadline.weight(.semibold))
+                        .tint(Brand.accent)
                     HStack(spacing: 8) {
                         chip(nil, "الكل")
                         ForEach(Priority.allCases) { p in chip(p, p.shortLabel) }
@@ -222,12 +249,10 @@ struct TasksView: View {
                                      onApprove: { store.approve(task) },
                                      onEdit: { editing = task },
                                      onDone: { store.markDone(task) },
-                                     onPostpone: { store.postpone(task) })
-                                .contextMenu {
-                                    Button(role: .destructive) { store.delete(task) } label: {
-                                        Label("حذف من جوالي", systemImage: "trash")
-                                    }
-                                }
+                                     onPostpone: { store.postpone(task) },
+                 onReopen: { store.reopen(task) },
+                 onDelete: { store.delete(task) },
+                 onPostponeHours: { store.postpone(task, hours: $0) })
                         }
                     }
                 }
@@ -275,7 +300,8 @@ struct EditTaskView: View {
                     }
                 }
                 Section {
-                    Text("التعديل ينحفظ على جوالك بس، ما يغيّر Google Calendar.")
+                    SendToKaylaButton(task: task)
+                    Text("«أرسل لكايلا» يفتح إيميلًا جاهزًا بنص المهمة لبريد كايلا، وانت تضغط إرسال. التعديل نفسه ينحفظ على جوالك بس، ما يغيّر Google Calendar.")
                         .font(.footnote).foregroundStyle(.secondary)
                 }
             }
@@ -302,6 +328,9 @@ struct AddTaskView: View {
     @State private var project = ""
     @State private var date = Date().addingTimeInterval(3600)
     @State private var priority: Priority = .orange
+    @State private var icon = "calendar"
+    private let icons = ["calendar", "briefcase.fill", "play.rectangle.fill", "moon.stars.fill",
+                         "airplane", "gift.fill", "phone.fill", "cart.fill", "heart.fill", "star.fill"]
     var body: some View {
         NavigationStack {
             Form {
@@ -316,6 +345,43 @@ struct AddTaskView: View {
                         ForEach(Priority.allCases) { p in Text(p.label).tag(p) }
                     }
                 }
+                Section("أيقونة وموعد سريع") {
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 10) {
+                            ForEach(icons, id: \.self) { name in
+                                Button { icon = name } label: {
+                                    Image(systemName: name).font(.title3)
+                                        .frame(width: 48, height: 48)
+                                        .foregroundStyle(icon == name ? .white : Brand.accent)
+                                        .background(icon == name ? Brand.accent : Brand.mint.opacity(0.6),
+                                                    in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                    }
+                    HStack(spacing: 8) {
+                        Button("بعد ساعة") { date = Date().addingTimeInterval(3600) }
+                        Button("الليلة 9م") {
+                            date = Calendar.current.date(bySettingHour: 21, minute: 0, second: 0, of: Date()) ?? date
+                        }
+                        Button("بكرة 9ص") {
+                            let t = Calendar.current.date(byAdding: .day, value: 1, to: Date()) ?? Date()
+                            date = Calendar.current.date(bySettingHour: 9, minute: 0, second: 0, of: t) ?? date
+                        }
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .buttonStyle(.bordered)
+                    .tint(Brand.accent)
+                }
+                Section {
+                    SendToKaylaButton(task: TaskItem(id: "draft", title: title, detail: detail,
+                                                     date: date, priority: priority,
+                                                     project: project, icon: icon))
+                        .disabled(title.trimmingCharacters(in: .whitespaces).isEmpty)
+                    Text("يفتح إيميلًا جاهزًا لبريد كايلا بنص المهمة وانت تضغط إرسال. واضغط «إضافة» فوق لحفظها على جوالك.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                }
             }
             .navigationTitle("مهمة جديدة")
             .toolbar {
@@ -323,7 +389,7 @@ struct AddTaskView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("إضافة") {
                         store.add(title: title, detail: detail, date: date,
-                                  priority: priority, project: project)
+                                  priority: priority, project: project, icon: icon)
                         dismiss()
                     }
                     .disabled(title.trimmingCharacters(in: .whitespaces).isEmpty)
@@ -352,11 +418,16 @@ struct SettingsView: View {
                 Section("المزامنة") {
                     Label(store.syncNote, systemImage: "arrow.triangle.2.circlepath")
                     Button("حدّث البيانات الحين") { Task { await store.refresh() } }
-                    Text("المهام توصل من كايلا باتجاه واحد. اعتمادك وتم وتأجيلك ينحفظ على جوالك بس ولا يرجع لها ولا يغيّر Google Calendar.")
+                    Text("المهام توصل من كايلا باتجاه واحد. اعتمادك وتم وتأجيلك ينحفظ على جوالك بس ولا يغيّر Google Calendar. عشان يوصلها شي، اضغط «أرسل لكايلا» في بطاقة المهمة — يفتح إيميلًا جاهزًا لبريدها وانت ترسله بنفسك.")
                         .font(.footnote).foregroundStyle(.secondary)
                 }
                 Section("الإشعارات والودجت") {
-                    Button("فعّل إشعارات قبل المهمة بساعة") { Notifications.request() }
+                    Picker("تنبيه قبل المهمة بـ", selection: $store.reminderLead) {
+                        Text("ربع ساعة").tag(900)
+                        Text("ساعة").tag(3600)
+                        Text("يوم").tag(86400)
+                    }
+                    Button("فعّل الإشعارات") { Notifications.request() }
                     Text("الودجت: اضغط مطولاً على الشاشة الرئيسية أو شاشة القفل وأضف «كلندر الشغل».")
                         .font(.footnote).foregroundStyle(.secondary)
                 }
@@ -369,7 +440,7 @@ struct SettingsView: View {
                     }
                 }
                 Section {
-                    Text("\(Brand.appName) — نسخة 1.0").font(.footnote).foregroundStyle(.secondary)
+                    Text("\(Brand.appName) — نسخة 1.1").font(.footnote).foregroundStyle(.secondary)
                 }
             }
             .navigationTitle("الإعدادات")
