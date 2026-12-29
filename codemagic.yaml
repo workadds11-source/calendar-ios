@@ -1,0 +1,53 @@
+workflows:
+  ios-unsigned:
+    name: Calendar unsigned IPA
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+    environment:
+      xcode: latest
+    scripts:
+      - name: Restore icon
+        script: |
+          set -euo pipefail
+          for n in icon-1024 icon-1024-dark icon-1024-tinted; do
+            base64 -D -i "Calendar/Assets.xcassets/AppIcon.appiconset/$n.png.b64" -o "Calendar/Assets.xcassets/AppIcon.appiconset/$n.png"
+          done
+          ls -lh Calendar/Assets.xcassets/AppIcon.appiconset/
+      - name: Build unsigned
+        script: |
+          set -euo pipefail
+          xcodebuild -quiet -project Calendar.xcodeproj -scheme Calendar -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+          echo "=== Build products ==="
+          ls -la build/Build/Products/Release-iphoneos/ || true
+          find build/Build/Products -maxdepth 3 -print || true
+          APP=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name '*.app' | head -1)
+          if [ -z "$APP" ] || [ ! -d "$APP" ]; then
+            echo "ERROR: no .app found in build/Build/Products/Release-iphoneos"
+            exit 1
+          fi
+          echo "App bundle: $APP"
+          ls -la "$APP"
+          rm -rf Payload Calendar-unsigned.ipa Calendar-unsigned.zip
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -qry Calendar-unsigned.ipa Payload
+          SIZE=$(stat -f%z Calendar-unsigned.ipa)
+          echo "IPA size: $SIZE bytes"
+          ls -lh Calendar-unsigned.ipa
+          if [ "$SIZE" -le 102400 ]; then
+            echo "ERROR: IPA is $SIZE bytes (<=100KB), build product is missing or empty"
+            exit 1
+          fi
+          unzip -l Calendar-unsigned.ipa | head -40
+          echo "=== Widget extension check ==="
+          ls -la "$APP/PlugIns/" || true
+          if ! unzip -l Calendar-unsigned.ipa | grep -q 'PlugIns/CalendarWidget.appex/'; then
+            echo "ERROR: widget extension missing from IPA"
+            exit 1
+          fi
+          echo "Widget extension present in IPA"
+          cp Calendar-unsigned.ipa Calendar-unsigned.zip
+          ls -lh Calendar-unsigned.zip
+    artifacts:
+      - Calendar-unsigned.ipa
+      - Calendar-unsigned.zip

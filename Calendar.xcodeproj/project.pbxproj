@@ -1,0 +1,75 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		000000000000000000000064 /* CalendarApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000C8 /* CalendarApp.swift */; };
+		000000000000000000000065 /* Brand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000C9 /* Brand.swift */; };
+		000000000000000000000066 /* ComponentLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000CA /* ComponentLibrary.swift */; };
+		000000000000000000000067 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000CB /* Models.swift */; };
+		000000000000000000000068 /* Views.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000CC /* Views.swift */; };
+		000000000000000000000069 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000CD /* WidgetSnapshot.swift */; };
+		00000000000000000000006A /* Notifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000CE /* Notifications.swift */; };
+		00000000000000000000006E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0000000000000000000000D2 /* Assets.xcassets */; };
+		00000000000000000000A003 /* CalendarWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000A013 /* CalendarWidget.swift */; };
+		00000000000000000000A005 /* CalendarWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 00000000000000000000A014 /* CalendarWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		0000000000000000000000C8 /* CalendarApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarApp.swift; sourceTree = "<group>"; };
+		0000000000000000000000C9 /* Brand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Brand.swift; sourceTree = "<group>"; };
+		0000000000000000000000CA /* ComponentLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComponentLibrary.swift; sourceTree = "<group>"; };
+		0000000000000000000000CB /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		0000000000000000000000CC /* Views.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views.swift; sourceTree = "<group>"; };
+		0000000000000000000000CD /* WidgetSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSnapshot.swift; sourceTree = "<group>"; };
+		0000000000000000000000CE /* Notifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notifications.swift; sourceTree = "<group>"; };
+		0000000000000000000000D2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		00000000000000000000A017 /* Calendar.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Calendar.entitlements; sourceTree = "<group>"; };
+		0000000000000000000000DC /* Calendar.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Calendar.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		00000000000000000000A013 /* CalendarWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarWidget.swift; sourceTree = "<group>"; };
+		00000000000000000000A014 /* CalendarWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CalendarWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		00000000000000000000A015 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		00000000000000000000A016 /* CalendarWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CalendarWidget.entitlements; sourceTree = "<group>"; };
+		00000000000000000000012C = {isa = PBXGroup; children = (000000000000000000000136, 00000000000000000000A020, 000000000000000000000140); sourceTree = "<group>"; };
+		000000000000000000000136 /* Calendar */ = {isa = PBXGroup; children = (0000000000000000000000C8, 0000000000000000000000C9, 0000000000000000000000CA, 0000000000000000000000CB, 0000000000000000000000CC, 0000000000000000000000CD, 0000000000000000000000CE, 00000000000000000000A017, 0000000000000000000000D2); path = Calendar; sourceTree = "<group>"; };
+		00000000000000000000A020 /* CalendarWidget */ = {isa = PBXGroup; children = (00000000000000000000A013, 00000000000000000000A015, 00000000000000000000A016); path = CalendarWidget; sourceTree = "<group>"; };
+		000000000000000000000140 /* Products */ = {isa = PBXGroup; children = (0000000000000000000000DC, 00000000000000000000A014); name = Products; sourceTree = "<group>"; };
+		000000000000000000000190 /* Calendar */ = {
+			isa = PBXNativeTarget; buildConfigurationList = 000000000000000000000258;
+			buildPhases = (0000000000000000000001F4, 0000000000000000000001FE, 00000000000000000000A033);
+			buildRules = (); dependencies = (00000000000000000000A034); name = Calendar;
+			productName = Calendar; productReference = 0000000000000000000000DC;
+			productType = "com.apple.product-type.application";
+		};
+		00000000000000000000A030 /* CalendarWidget */ = {
+			isa = PBXNativeTarget; buildConfigurationList = 00000000000000000000A040;
+			buildPhases = (00000000000000000000A031, 00000000000000000000A032);
+			buildRules = (); dependencies = (); name = CalendarWidget;
+			productName = CalendarWidget; productReference = 00000000000000000000A014;
+			productType = "com.apple.product-type.app-extension";
+		};
+		000000000000000000000001 /* Project object */ = {
+			isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastSwiftUpdateCheck = 1500; LastUpgradeCheck = 1500; TargetAttributes = {000000000000000000000190 = {CreatedOnToolsVersion = 15.0;}; 00000000000000000000A030 = {CreatedOnToolsVersion = 15.0;};};};
+			buildConfigurationList = 000000000000000000000262; compatibilityVersion = "Xcode 14.0";
+			developmentRegion = ar; hasScannedForEncodings = 0;
+			knownRegions = (ar, Base); mainGroup = 00000000000000000000012C;
+			productRefGroup = 000000000000000000000140; projectDirPath = ""; projectRoot = "";
+			targets = (000000000000000000000190, 00000000000000000000A030);
+		};
+		0000000000000000000001F4 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000000064, 000000000000000000000065, 000000000000000000000066, 000000000000000000000067, 000000000000000000000068, 000000000000000000000069, 00000000000000000000006A); runOnlyForDeploymentPostprocessing = 0; };
+		0000000000000000000001FE /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (00000000000000000000006E); runOnlyForDeploymentPostprocessing = 0; };
+		00000000000000000000A031 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (00000000000000000000A003); runOnlyForDeploymentPostprocessing = 0; };
+		00000000000000000000A032 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		00000000000000000000A033 /* Embed Foundation Extensions */ = {isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = ""; dstSubfolderSpec = 13; files = (00000000000000000000A005); name = "Embed Foundation Extensions"; runOnlyForDeploymentPostprocessing = 0; };
+		00000000000000000000A034 /* PBXTargetDependency */ = {isa = PBXTargetDependency; target = 00000000000000000000A030 /* CalendarWidget */; targetProxy = 00000000000000000000A035 /* PBXContainerItemProxy */; };
+		00000000000000000000A035 /* PBXContainerItemProxy */ = {isa = PBXContainerItemProxy; containerPortal = 000000000000000000000001 /* Project object */; proxyType = 1; remoteGlobalIDString = 00000000000000000000A030; remoteInfo = CalendarWidget; };
+		00000000000000000000026C /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; COPY_PHASE_STRIP = NO; ENABLE_STRICT_OBJC_MSGSEND = YES; GCC_C_LANGUAGE_STANDARD = gnu17; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SDKROOT = iphoneos; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; SWIFT_OPTIMIZATION_LEVEL = -Onone;}; name = Debug; };
+		00000000000000000000026D /* Release */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; COPY_PHASE_STRIP = NO; ENABLE_STRICT_OBJC_MSGSEND = YES; GCC_C_LANGUAGE_STANDARD = gnu17; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SDKROOT = iphoneos; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; SWIFT_COMPILATION_MODE = wholemodule;}; name = Release; };
+		000000000000000000000276 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_ENTITLEMENTS = Calendar/Calendar.entitlements; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = ""; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = "كلندر الشغل"; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES; INFOPLIST_KEY_UILaunchStoryboardName = ""; INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = com.mosab.calendar; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_EMIT_LOC_STRINGS = YES;}; name = Debug; };
+		000000000000000000000277 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_ENTITLEMENTS = Calendar/Calendar.entitlements; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = ""; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = "كلندر الشغل"; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES; INFOPLIST_KEY_UILaunchStoryboardName = ""; INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = com.mosab.calendar; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_EMIT_LOC_STRINGS = YES;}; name = Release; };
+		00000000000000000000A041 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_ENTITLEMENTS = CalendarWidget/CalendarWidget.entitlements; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = ""; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = CalendarWidget/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 17.0; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"; MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = com.mosab.calendar.widget; PRODUCT_NAME = "$(TARGET_NAME)"; SKIP_INSTALL = YES; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2";}; name = Debug; };
+		00000000000000000000A042 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_ENTITLEMENTS = CalendarWidget/CalendarWidget.entitlements; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = ""; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = CalendarWidget/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 17.0; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"; MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = com.mosab.calendar.widget; PRODUCT_NAME = "$(TARGET_NAME)"; SKIP_INSTALL = YES; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2";}; name = Release; };
+		000000000000000000000258 = {isa = XCConfigurationList; buildConfigurations = (000000000000000000000276, 000000000000000000000277); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		000000000000000000000262 = {isa = XCConfigurationList; buildConfigurations = (00000000000000000000026C, 00000000000000000000026D); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		00000000000000000000A040 = {isa = XCConfigurationList; buildConfigurations = (00000000000000000000A041, 00000000000000000000A042); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+	};
+	rootObject = 000000000000000000000001;
+}
